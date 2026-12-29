@@ -1,4 +1,5 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="8" fill="#0ea5e9"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="900" font-size="16">F</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7.2" fill="#1f4bff"/>
+  <path fill="#0a1233" d="M6.62 4.25L23.81 4.25L26.93 7.38L9.75 7.38ZM26.93 7.38L23.5 12.71L20.38 9.58L23.81 4.25ZM23.5 12.71L15.77 12.71L12.64 9.58L20.38 9.58ZM15.77 12.71L15.77 15.79L12.64 12.67L12.64 9.58ZM12.64 12.67L21.06 12.67L24.18 15.79L15.77 15.79ZM24.18 15.79L20.75 20.95L17.62 17.83L21.06 12.67ZM20.75 20.95L15.77 20.95L12.64 17.83L17.62 17.83ZM15.77 20.95L15.77 28.68L12.64 25.56L12.64 17.83ZM15.77 28.68L9.75 28.68L6.62 25.56L12.64 25.56ZM6.62 25.56L6.62 4.25L9.75 7.38L9.75 28.68Z"/>
+  <path fill="#f3f5fb" d="M6.62 4.25L23.81 4.25L20.38 9.58L12.64 9.58L12.64 12.67L21.06 12.67L17.62 17.83L12.64 17.83L12.64 25.56L6.62 25.56Z"/>
 </svg>

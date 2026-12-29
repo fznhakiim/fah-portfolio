@@ -1,187 +1,339 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --radius-radius: var(--radius);
+/* The whole site uses three colours: ink, glow (the blue) and paper. Everything else is mixed
+   from them. The share image and the icons have the same colours built in. */
+@theme static {
+  --color-ink: #0a1233;
+  --color-glow: #1f4bff;
+  --color-paper: #f3f5fb;
+  --color-bg: var(--color-paper);
+  --color-fg: var(--color-ink);
+  --color-accent: var(--color-glow);
+  --color-mute: color-mix(in srgb, var(--color-ink) 68%, var(--color-paper));
+  --color-line: color-mix(in srgb, var(--color-ink) 16%, var(--color-paper));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@layer base {
-  :root {
-    --background: #ffffff;
-    --foreground: #0f172a;
-    --card: #f8fafc;
-    --card-foreground: #0f172a;
-    --primary: #0ea5e9; /* Sky Blue */
-    --primary-foreground: #ffffff;
-    --secondary: #f1f5f9;
-    --secondary-foreground: #0f172a;
-    --muted: #f1f5f9;
-    --muted-foreground: #64748b;
-    --accent: #0ea5e9;
-    --accent-foreground: #ffffff;
-    --border: #e2e8f0;
-    --radius: 2rem;
-  }
+/* Parts of the page with a blue background. */
+.zone-blue {
+  --color-bg: var(--color-glow);
+  --color-fg: var(--color-paper);
+  --color-accent: color-mix(in srgb, var(--color-paper) 82%, var(--color-glow));
+  --color-mute: color-mix(in srgb, var(--color-paper) 84%, var(--color-glow));
+  --color-line: color-mix(in srgb, var(--color-paper) 32%, var(--color-glow));
+  color: var(--color-fg);
+}
+
+.font-display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 
 @layer base {
-  * {
-    border-color: var(--border);
-  }
-  
-  /* Handle navbar offset for all sections */
-  section[id] {
-    scroll-margin-top: 120px;
+  html {
+    background: var(--color-bg);
   }
 
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    -webkit-font-smoothing: antialiased;
+  b {
+    font-weight: inherit;
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 3px solid var(--color-accent);
     outline-offset: 4px;
   }
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* The contact section waits under the page. Only where it fits: a sticky box taller than the
+   screen would never show its top. */
+@media (min-width: 768px) and (min-height: 600px) {
+  .contact {
+    position: sticky;
+    bottom: 0;
+  }
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(14, 165, 233, 0.1);
+/* Letters that rise into place. */
+.rise {
+  display: inline-block;
+  clip-path: inset(-0.06em -0.3em -0.16em);
 }
 
-.grid-pattern {
-  background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
-  background-size: 40px 40px;
+.rise > b {
+  display: inline-block;
+  transform: translateY(128%) rotate(9deg);
+  transform-origin: 0 100%;
+  transition: transform 0.95s var(--ease-out) calc(var(--i) * 24ms);
 }
 
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+[data-in] .rise > b {
+  transform: none;
 }
 
-::-webkit-scrollbar-track {
-  background: #ffffff;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0ea5e9;
-}
-
-/* Set by CustomCursor only when a mouse is in use */
-html.custom-cursor,
-html.custom-cursor * {
-  cursor: none !important;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.scroll-progress {
-  transform: scaleX(0);
-  transform-origin: left;
+.rise-now > b {
+  animation: rise 0.95s var(--ease-out) calc(var(--i) * 24ms) both;
 }
 
 @keyframes rise {
-  from { transform: translateY(24px); }
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-}
-
-@keyframes float {
-  50% { transform: translateY(-20px) rotate(8deg); }
-}
-
-@keyframes progress {
-  to { transform: scaleX(1); }
-}
-
-@keyframes parallax {
-  to { transform: translateY(var(--parallax)); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Transform only, so the main heading is painted immediately */
-  .animate-rise {
-    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .animate-fade-up {
-    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  /* Scroll-driven effects run without JavaScript; unsupported browsers show the static page */
-  @supports (animation-timeline: scroll()) {
-    .parallax {
-      animation: parallax linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 500px;
-    }
-
-    .reveal {
-      animation: fade-up linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+  to {
+    transform: none;
   }
 }
 
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: progress linear both;
-    animation-timeline: scroll(root);
+.soft-in {
+  animation: soft-in 0.7s ease 0.15s both;
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    transition-duration: 0.01ms !important;
+/* Letters that bend towards the pointer. */
+.wave .rise {
+  transition: transform 0.45s var(--ease-out), color 0.45s ease;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease calc(var(--i, 0) * 80ms), transform 0.9s var(--ease-out) calc(var(--i, 0) * 80ms);
+}
+
+[data-in] .fade {
+  opacity: 1;
+  transform: none;
+}
+
+/* Letters that roll on hover. */
+.roll {
+  display: inline-flex;
+  white-space: pre;
+}
+
+.roll > span {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.roll b {
+  position: relative;
+  display: block;
+  transition: transform 0.5s var(--ease-out) calc(var(--i) * 20ms);
+}
+
+.roll b::after {
+  content: attr(data-letter);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+@media (hover: hover) {
+  a:hover .roll b,
+  button:hover .roll b {
+    transform: translateY(-100%);
   }
+
+  .shot {
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .shot:hover {
+    transform: scale(1.04) rotate(-1.5deg);
+  }
+}
+
+/* Digits that roll up to their number. */
+.reel {
+  transition: transform 1.7s var(--ease-out) calc(var(--i) * 110ms);
+}
+
+[data-in] .reel {
+  transform: translateY(calc(var(--to) * -0.9em));
+}
+
+/* The project list. */
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.7s var(--ease-out), opacity 0.4s ease, visibility 0.7s;
+}
+
+.open .body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    height: calc(100svh + (var(--count) - 1) * 75svh);
+  }
+}
+
+/* The loading screen, drawn above everything except the F. */
+.loader {
+  background: var(--color-paper);
+}
+
+/* The dot that replaces the mouse pointer. */
+.dot {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-cursor],
+  html[data-cursor] * {
+    cursor: none !important;
+  }
+
+  html[data-cursor] .dot {
+    display: block;
+  }
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--color-paper);
+  background: var(--color-ink);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.dot[data-over]::before {
+  transform: scale(1.5);
+  background: var(--color-glow);
+}
+
+.dot[data-label]::before {
+  transform: scale(0);
+}
+
+.dot span {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 8px 16px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: opacity 0.25s ease, transform 0.45s var(--ease-out);
+}
+
+.dot[data-label] span {
+  opacity: 1;
+  transform: none;
+}
+
+/* The clickable F, with a small label above or beside it. */
+.logo span {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.7);
+  transition: opacity 0.2s ease, transform 0.4s var(--ease-out);
+}
+
+.logo[data-place="head"] span {
+  left: 100%;
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%) scale(0.7);
+}
+
+.logo:hover span,
+.logo:focus-visible span {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.logo[data-place="head"]:hover span,
+.logo[data-place="head"]:focus-visible span {
+  transform: translateY(-50%);
+}
+
+.quick {
+  position: fixed;
+  left: 50%;
+  bottom: 136px;
+  z-index: 56;
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 24px) scale(0.85);
+  transform-origin: 50% 100%;
+  transition: opacity 0.25s ease, transform 0.5s var(--ease-out), visibility 0.25s;
+}
+
+.quick[data-below] {
+  top: 74px;
+  bottom: auto;
+}
+
+.quick[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%);
+}
+
+.quick a {
+  padding: 11px 13px;
+  border-radius: 99px;
+  transition: background-color 0.25s ease;
+}
+
+.quick a:hover,
+.quick a[aria-current] {
+  background: var(--color-glow);
+}
+
+/* The tool wall: tiles light up at once and fade slowly. */
+.tile {
+  color: var(--color-mute);
+  transition: background-color 1.6s ease, color 1.6s ease;
+}
+
+.tile[data-on],
+.tile:hover {
+  background: var(--color-glow);
+  color: var(--color-paper);
+  transition-duration: 0.12s;
+}
+
+.tile[data-on]:not(:hover) {
+  transition-duration: 0.6s;
 }

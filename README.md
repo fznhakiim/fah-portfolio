@@ -6,12 +6,10 @@ A high-end, editorial-grade personal portfolio built with **Next.js 16** and **T
 
 ## ✨ Features
 
-- 🍱 **Bento Grid Skills**: Modern, interactive layout for technical stack display.
-- 🖱️ **Interactive Custom Cursor**: Reactive cursor that displays context-aware text (e.g., social platform names).
-- 🖼️ **Dynamic Project Gallery**: Image sliders with cinematic transitions and hover glow effects.
-- 📱 **Fully Responsive**: Optimized for all devices, from mobile to ultra-wide displays.
-- 🎨 **Premium Aesthetics**: Sky Blue & White theme with grid patterns and glassmorphism.
-- 🚀 **Lightweight**: Static server components, with CSS-only and scroll-driven animations instead of an animation library.
+- **Pages**: Home, Work (with a page per project) and About, joined by an animated transition.
+- **Stage** (`src/components/Stage.tsx`): Lives in the layout and drives the loader, the clickable 3D F, scroll effects, pointer and transitions from one animation frame.
+- **Content** (`src/data/portfolio.ts`): Projects, email, links and numbers.
+- 🚀 **Lightweight**: Static server components, with [Lenis](https://lenis.dev/) for smooth scrolling and no other animation library.
 
 ## 🛠️ Tech Stack
 
@@ -40,7 +38,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## 📦 Project Structure
 
 - `src/app`: Main pages and global layouts.
-- `src/components`: Reusable UI components (Hero, Projects, Skills, etc.).
+- `src/components`: Reusable UI components (page frame, stage, gallery, animated letters).
 - `src/data`: Centralized data management for portfolio content.
 - `public/images`: Asset management.
 

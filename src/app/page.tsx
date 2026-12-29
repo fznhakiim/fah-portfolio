@@ -1,111 +1,111 @@
-import Hero from "@/components/Hero";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Character from "@/components/Character";
+import { Light, Rise, Roll } from "@/components/Letters";
 import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import FloatingAssets from "@/components/FloatingAssets";
-import { socials } from "@/data/portfolio";
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa6";
-import type { IconType } from "react-icons";
-import { ArrowUpRight } from "lucide-react";
+import { tools } from "@/components/TechWall";
+import Shell, { Header, external, gutter, order } from "@/components/Shell";
+import { work } from "@/data/portfolio";
 
-// Rebuilt daily at most, which keeps the footer year current.
-export const revalidate = 86400;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const iconMap: Record<string, IconType> = {
-  github: FaGithub,
-  linkedin: FaLinkedin,
-  mail: FaEnvelope,
-  instagram: FaInstagram,
-};
+// Counted from what the site shows, so the numbers always match it.
+const stats = [
+  { label: "proyek pilihan", value: work.length },
+  { label: "teknologi dipakai", value: tools.length },
+  { label: "tahun aktif", value: 3 },
+];
 
-const navItems = ["Work", "Skills", "Contact"];
-const email = "fauzan.ashril.hakiim.tik23@stu.pnj.ac.id";
+// Two rows of screenshots that drift in opposite directions.
+const rows = [
+  ["sport-3.png", "signbuddy-2.jpeg", "tereliye-3.png", "signbuddy-1.jpeg"],
+  ["spk-gym-1.jpg", "sport-2.png", "signbuddy-3.jpeg", "tereliye-2.png"],
+];
+
+const cta = "inline-block font-display text-lg md:text-[1.36rem] leading-none text-accent";
+
+const name = "absolute inset-x-0 text-center text-[min(22vw,38svh)] leading-none tracking-[-0.045em] [font-stretch:125%]";
+
+/** A poster: the name fills the screen, with the character standing between its two words. */
+function Hero() {
+  return (
+    <section data-blue className="zone-blue sticky top-0 h-svh overflow-hidden bg-bg">
+      <Header />
+      <div data-reveal="view">
+        <h1 className="font-display">
+          <span className={`${name} top-[13svh]`}><Rise>Fauzan</Rise></span>{" "}
+          <span className={`${name} pointer-events-none bottom-[3svh] z-[2]`}><Rise from={6}>Hakiim</Rise></span>
+        </h1>
+        <a href="https://instagram.com/fznhakiim" aria-label="Instagram @fznhakiim" {...external} className={`fade absolute z-[2] right-0 top-[31svh] md:top-[49.5svh] text-lg md:text-[clamp(0.85rem,min(1.55vw,2.9svh),1.7rem)] font-semibold leading-snug ${gutter}`} style={order(6)}>
+          <Roll>@fznhakiim</Roll>
+        </a>
+      </div>
+      <Character reveal="hover" className="absolute! z-[1] bottom-0 left-1/2 -translate-x-1/2 h-[56svh] md:h-[min(78svh,62vw)]" />
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <main id="top" className="relative bg-white selection:bg-sky-100 selection:text-sky-900 overflow-x-clip grid-pattern">
-      <div aria-hidden="true" className="scroll-progress fixed top-0 inset-x-0 h-1 bg-sky-500 z-[1000]" />
-      <FloatingAssets />
-
-      {/* Navbar */}
-      <nav className="fixed top-0 left-0 w-full z-[100] px-6 py-6 md:px-8 md:py-8 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <a href="#top" aria-label="FAH, back to top" className="text-lg font-black tracking-widest text-slate-900 uppercase hover:text-sky-500 transition-colors">
-          F<span className="text-sky-500">A</span>H<span className="text-slate-300">.</span>
-        </a>
-        <div className="flex gap-4 sm:gap-8 items-center">
-          {navItems.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-slate-500 hover:text-sky-600 transition-colors"
-            >
-              {item}
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      <Hero />
-      <Projects />
-      <Skills />
-
-      {/* Social / Connect Section */}
-      <section id="contact" className="py-40 px-6 bg-slate-50 border-t border-slate-100">
-        <div className="container max-w-7xl mx-auto flex flex-col gap-24">
-          <div className="space-y-6 text-center">
-            <span className="text-sky-500 font-bold text-xs uppercase tracking-[0.6em]">Collaboration</span>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-slate-900 uppercase">
-              Let&apos;s craft <br /> <span className="text-slate-400 opacity-80">Legendary.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-10">
-              <p className="text-slate-500 text-xl leading-relaxed font-medium">
-                Pioneering digital excellence with high-performance engineering.
-                Ready for the next big challenge.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                {socials.map((social) => {
-                  const Icon = iconMap[social.icon];
-                  return (
-                    <a
-                      key={social.name}
-                      href={social.url}
-                      target={social.url.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      data-cursor-text={social.name}
-                      className="flex items-center gap-4 px-8 py-4 rounded-full bg-white border border-slate-200 hover:border-sky-500 hover:text-sky-600 text-slate-600 font-black text-[10px] uppercase tracking-widest transition-all duration-300 shadow-sm"
-                    >
-                      <Icon className="w-4 h-4" />
-                      {social.name}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <a href={`mailto:${email}`} className="group block p-12 md:p-16 rounded-[3rem] bg-white border border-slate-200 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:scale-[1.02] transition-all">
-                <div className="flex flex-col gap-8">
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Official Inquiry</span>
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg md:text-2xl font-black tracking-tighter text-slate-900 uppercase break-all">
-                      {email}
-                    </span>
-                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-sky-500 text-white flex items-center justify-center -rotate-45 group-hover:rotate-0 transition-transform duration-500 shadow-lg shadow-sky-500/20">
-                      <ArrowUpRight className="w-6 h-6 md:w-8 md:h-8" />
-                    </div>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
+    <Shell hero={<Hero />} next={{ name: "Work", href: "/work" }}>
+      <section className={`pt-32 md:pt-52 pb-28 md:pb-44 ${gutter}`}>
+        <p className="mb-6 text-lg md:text-xl font-semibold text-accent">Software engineer dan project manager</p>
+        <Light className="max-w-[21em] text-[clamp(1.85rem,4.4vw,4.75rem)] font-medium leading-[1.13] tracking-[-0.025em]">
+          Saya Fauzan. Saya merancang, membangun, dan memimpin proyek *web* dan *AI,* dari sistem *skrining kesehatan* sampai kamera yang membaca *bahasa isyarat.*
+        </Light>
+        <Link href="/about" className={`mt-10 py-2 ${cta}`}><Roll>Kenalan lebih jauh →</Roll></Link>
       </section>
 
-      <footer className="py-20 text-center bg-slate-50 border-t border-slate-100">
-        <p className="text-[12px] font-black uppercase tracking-[0.8em] text-slate-500 opacity-80">&copy; {new Date().getFullYear()} Fauzan Ashril Hakiim</p>
-      </footer>
-    </main>
+      <div className="overflow-hidden pt-10 pb-20 md:pb-32">
+        <div aria-hidden="true">
+          <div className="-mx-[2vw] -rotate-2 bg-glow py-3 md:py-5 text-paper">
+            <div data-move="title" className="flex w-max whitespace-nowrap font-display text-[clamp(2.5rem,6vw,6.5rem)] leading-[1.15] will-change-transform">
+              {[0, 1, 2, 3].map((i) => <span key={i}>Web, AI, dan desain mobile <span className="px-[0.35em]">/</span></span>)}
+            </div>
+          </div>
+          <div className="mt-12 md:mt-20 grid gap-3 md:gap-5">
+            {rows.map((row, r) => (
+              <div key={r} data-move="row" className="flex w-max will-change-transform">
+                {[...row, ...row].map((image, i) => (
+                  <div key={i} className="shot relative mr-3 md:mr-5 w-[62vw] md:w-[34vw] aspect-[2/1] shrink-0 overflow-hidden bg-line">
+                    <Image src={`/images/projects/${image}`} alt="" fill sizes="(max-width: 768px) 62vw, 34vw" className="object-cover object-top" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-12 text-center">
+          <Link href="/work" className="inline-block rounded-full border border-line px-8 py-3.5 font-display text-lg md:text-[1.36rem] leading-none transition-colors hover:border-glow hover:bg-glow hover:text-paper"><Roll>Lihat semua karya →</Roll></Link>
+        </p>
+      </div>
+
+      <Projects work={work} />
+
+      <section className={`py-24 md:py-40 ${gutter}`}>
+        <dl data-reveal="view" className="grid grid-cols-3 gap-4">
+          {stats.map(({ label, value }, i) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-2 text-sm leading-snug md:text-xl text-mute">{label}</dt>
+              <dd className="font-display text-[clamp(3.06rem,9.52vw,10.2rem)] leading-[0.9]">
+                <span className="sr-only">{value}</span>
+                <span aria-hidden="true" className="flex h-[0.9em] overflow-hidden">
+                  {[...String(value)].map((digit, d) => {
+                    const to = Number(digit) + 10;
+                    return (
+                      <span key={d} className="reel" style={{ "--i": i * 2 + d, "--to": to } as CSSProperties}>
+                        {Array.from({ length: to + 1 }, (_, n) => <span key={n} className="block">{n % 10}</span>)}
+                      </span>
+                    );
+                  })}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </Shell>
   );
 }
