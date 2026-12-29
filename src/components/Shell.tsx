@@ -12,11 +12,11 @@ export const order = (i: number) => ({ "--i": i }) as CSSProperties;
 export function Header() {
   return (
     <header data-reveal="view" className={`absolute inset-x-0 top-0 z-20 flex h-20 md:h-[146px] items-center justify-end font-display text-lg md:text-[clamp(1.19rem,1.97vw,28.56px)] leading-none ${gutter}`}>
-      <nav aria-label="Utama" className="hidden md:flex gap-[clamp(1.5rem,4.8vw,70px)]">
+      <nav aria-label="Main" className="hidden md:flex gap-[clamp(1.5rem,4.8vw,70px)]">
         {pages.map(({ name, href }, i) => (
           <Link key={href} href={href} className="fade py-2" style={order(i)}><Roll>{name}</Roll></Link>
         ))}
-        <a href="#kontak" className="fade py-2" style={order(4)}><Roll>Contact</Roll></a>
+        <a href="#contact" className="fade py-2" style={order(4)}><Roll>Contact</Roll></a>
       </nav>
       <button type="button" data-menu-switch className="md:hidden py-3">Menu</button>
     </header>
@@ -60,13 +60,13 @@ export default function Shell({ hero, next, children }: { hero?: ReactNode; next
         className={`zone-blue relative contact bg-bg flex min-h-svh flex-col justify-between gap-16 pt-20 md:pt-[11svh] pb-7 ${gutter}`}
       >
         <div>
-          <p className="fade text-xl md:text-[26px] text-mute">Ada proyek, kolaborasi, atau ide? <span className="font-semibold text-accent">Sapa aja.</span></p>
+          <p className="fade text-xl md:text-[26px] text-mute">Got a project, a collaboration, or an idea? <span className="font-semibold text-accent">Say hi.</span></p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
             <h2 className="font-display text-[clamp(3.74rem,min(9.86vw,20.4svh),11.56rem)] leading-none">
-              <a href={`mailto:${email}`}><Wave>Ngobrol yuk</Wave></a>
+              <a href={`mailto:${email}`}><Wave>Let’s talk</Wave></a>
             </h2>
             <Link href={next.href} className="group fade pb-3" style={order(5)}>
-              <span className={label}>{next.label ?? "Halaman berikutnya"}</span>
+              <span className={label}>{next.label ?? "Next page"}</span>
               <span className="mt-1 flex items-center gap-3 font-display text-2xl md:text-[clamp(1.7rem,3.13vw,3.06rem)] leading-none">
                 <Roll>{next.name}</Roll>
                 <span aria-hidden="true" className="transition-transform duration-500 ease-out group-hover:translate-x-3">→</span>
@@ -92,7 +92,7 @@ export default function Shell({ hero, next, children }: { hero?: ReactNode; next
             <div>
               <p className={label}>Menu</p>
               <ul className="mt-3 text-lg">
-                {[...pages, { name: "Contact", href: "#kontak" }].map(({ name, href }) => (
+                {[...pages, { name: "Contact", href: "#contact" }].map(({ name, href }) => (
                   <li key={name}><Link href={href} className="inline-block py-[3px]"><Roll>{name}</Roll></Link></li>
                 ))}
               </ul>
@@ -107,7 +107,7 @@ export default function Shell({ hero, next, children }: { hero?: ReactNode; next
           </div>
         </footer>
       </section>
-      <div id="kontak" />
+      <div id="contact" />
     </main>
   );
 }

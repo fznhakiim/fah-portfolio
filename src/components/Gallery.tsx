@@ -44,13 +44,13 @@ export default function Gallery({ work }: { work: Work[] }) {
       <div className="max-lg:hidden sticky top-0 grid h-svh grid-cols-[39%_61%] overflow-hidden">
         <div className="flex items-center pl-[72px] pr-6 pt-16">
           <div key={current.slug} aria-live="polite" className="max-w-[32rem]">
-            <p className="text-sm uppercase tracking-[0.18em] text-mute">Proyek pilihan</p>
+            <p className="text-sm uppercase tracking-[0.18em] text-mute">Selected project</p>
             <h2 className="mt-4 font-display text-[clamp(2.18rem,3.67vw,4.08rem)] leading-none"><Rise now>{current.name}</Rise></h2>
             <div className="soft-in">
               <p className="mt-3 font-semibold text-accent xl:text-lg">{current.role}</p>
               <p className="mt-4 leading-relaxed xl:text-lg xl:leading-relaxed">{current.text} {current.problem}</p>
               <p className="mt-4 flex flex-wrap gap-x-7 font-semibold">
-                <Link href={`/work/${current.slug}`} className={link}>Lihat ceritanya →</Link>
+                <Link href={`/work/${current.slug}`} className={link}>Read the story →</Link>
                 {current.links.slice(0, 1).map(([label, url]) => (
                   <a key={url} href={url} target="_blank" rel="noreferrer" className={link}>{label} ↗</a>
                 ))}
@@ -65,9 +65,9 @@ export default function Gallery({ work }: { work: Work[] }) {
               key={slug}
               href={`/work/${slug}`}
               data-card
-              data-label="Lihat"
+              data-label="View"
               tabIndex={-1}
-              aria-label={`Lihat cerita ${name}`}
+              aria-label={`Read the story of ${name}`}
               className="absolute left-[8%] right-[16%] top-1/2 aspect-[16/9.4] max-h-[62svh] overflow-hidden bg-line will-change-transform"
               style={{ opacity: i ? 0 : 1 }}
             >
@@ -87,7 +87,7 @@ export default function Gallery({ work }: { work: Work[] }) {
               <h2 className="mt-5 font-display text-3xl md:text-5xl leading-none"><Rise>{name}</Rise></h2>
               <p className="mt-2 font-semibold text-accent">{role}</p>
               <p className="mt-3 text-lg leading-relaxed">{text}</p>
-              <p className="mt-2 font-semibold underline decoration-2 underline-offset-4">Lihat ceritanya →</p>
+              <p className="mt-2 font-semibold underline decoration-2 underline-offset-4">Read the story →</p>
             </Link>
           </article>
         ))}

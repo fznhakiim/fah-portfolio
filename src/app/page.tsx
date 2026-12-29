@@ -13,9 +13,9 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Counted from what the site shows, so the numbers always match it.
 const stats = [
-  { label: "proyek pilihan", value: work.length },
-  { label: "teknologi dipakai", value: tools.length },
-  { label: "tahun aktif", value: 3 },
+  { label: "selected projects", value: work.length },
+  { label: "technologies used", value: tools.length },
+  { label: "years active", value: 3 },
 ];
 
 // Two rows of screenshots that drift in opposite directions.
@@ -51,18 +51,18 @@ export default function Home() {
   return (
     <Shell hero={<Hero />} next={{ name: "Work", href: "/work" }}>
       <section className={`pt-32 md:pt-52 pb-28 md:pb-44 ${gutter}`}>
-        <p className="mb-6 text-lg md:text-xl font-semibold text-accent">Software engineer dan project manager</p>
+        <p className="mb-6 text-lg md:text-xl font-semibold text-accent">Software engineer and project manager</p>
         <Light className="max-w-[21em] text-[clamp(1.85rem,4.4vw,4.75rem)] font-medium leading-[1.13] tracking-[-0.025em]">
-          Saya Fauzan. Saya merancang, membangun, dan memimpin proyek *web* dan *AI,* dari sistem *skrining kesehatan* sampai kamera yang membaca *bahasa isyarat.*
+          I’m Fauzan. I design, build, and lead *web* and *AI* projects, from a *health screening* system to a camera that reads *sign language.*
         </Light>
-        <Link href="/about" className={`mt-10 py-2 ${cta}`}><Roll>Kenalan lebih jauh →</Roll></Link>
+        <Link href="/about" className={`mt-10 py-2 ${cta}`}><Roll>More about me →</Roll></Link>
       </section>
 
       <div className="overflow-hidden pt-10 pb-20 md:pb-32">
         <div aria-hidden="true">
           <div className="-mx-[2vw] -rotate-2 bg-glow py-3 md:py-5 text-paper">
             <div data-move="title" className="flex w-max whitespace-nowrap font-display text-[clamp(2.5rem,6vw,6.5rem)] leading-[1.15] will-change-transform">
-              {[0, 1, 2, 3].map((i) => <span key={i}>Web, AI, dan desain mobile <span className="px-[0.35em]">/</span></span>)}
+              {[0, 1, 2, 3].map((i) => <span key={i}>Web, AI, and mobile design <span className="px-[0.35em]">/</span></span>)}
             </div>
           </div>
           <div className="mt-12 md:mt-20 grid gap-3 md:gap-5">
@@ -78,7 +78,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-12 text-center">
-          <Link href="/work" className="inline-block rounded-full border border-line px-8 py-3.5 font-display text-lg md:text-[1.36rem] leading-none transition-colors hover:border-glow hover:bg-glow hover:text-paper"><Roll>Lihat semua karya →</Roll></Link>
+          <Link href="/work" className="inline-block rounded-full border border-line px-8 py-3.5 font-display text-lg md:text-[1.36rem] leading-none transition-colors hover:border-glow hover:bg-glow hover:text-paper"><Roll>See all work →</Roll></Link>
         </p>
       </div>
 

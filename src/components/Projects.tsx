@@ -13,7 +13,7 @@ export default function Projects({ work }: { work: Work[] }) {
   const choose = (i: number, button: HTMLElement) => {
     if (i === active) return setActive(-1);
     // Work out where the row ends up once the open one has closed, and scroll only if it won't fit.
-    const height = (n: number) => document.getElementById(`proyek-${n}`)?.firstElementChild?.scrollHeight ?? 0;
+    const height = (n: number) => document.getElementById(`project-${n}`)?.firstElementChild?.scrollHeight ?? 0;
     const box = button.getBoundingClientRect();
     const top = box.top - (active !== -1 && active < i ? height(active) : 0);
     const margin = window.innerHeight * 0.1;
@@ -25,8 +25,8 @@ export default function Projects({ work }: { work: Work[] }) {
     <section>
       <div className="px-5 md:px-[72px] py-16 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2 mb-6 lg:mb-10">
-          <h2 className="font-display text-4xl md:text-6xl leading-none">Proyek</h2>
-          <p className="text-lg text-mute">Semua dikerjakan bareng tim. Pilih satu buat lihat isinya.</p>
+          <h2 className="font-display text-4xl md:text-6xl leading-none">Projects</h2>
+          <p className="text-lg text-mute">All made with a team. Pick one to see what’s inside.</p>
         </div>
         <div className="border-b border-line">
           {work.map(({ slug, name, text, role, did, stack, images, portrait }, i) => (
@@ -39,7 +39,7 @@ export default function Projects({ work }: { work: Work[] }) {
                 <button
                   type="button"
                   aria-expanded={i === active}
-                  aria-controls={`proyek-${i}`}
+                  aria-controls={`project-${i}`}
                   onClick={(e) => choose(i, e.currentTarget)}
                   className="flex w-full items-center justify-between gap-4 px-4 md:px-7 py-4 lg:py-5 text-left font-display text-[1.7rem] md:text-4xl leading-none transition-colors hover:text-accent"
                 >
@@ -50,7 +50,7 @@ export default function Projects({ work }: { work: Work[] }) {
                   />
                 </button>
               </h3>
-              <div id={`proyek-${i}`} className="body relative">
+              <div id={`project-${i}`} className="body relative">
                 <div className="min-h-0 overflow-hidden">
                   <div className="grid gap-6 pt-2 pb-8 px-4 md:px-7 lg:h-[40svh] lg:grid-cols-[1fr_auto] lg:grid-rows-[minmax(0,1fr)] lg:gap-12 lg:pt-[1svh] lg:pb-[2.5svh]">
                     <div className="text-lg leading-relaxed lg:text-[clamp(0.95rem,2.1svh,1.3rem)] lg:leading-[1.55]">
@@ -59,7 +59,7 @@ export default function Projects({ work }: { work: Work[] }) {
                       <p className="mt-3 lg:mt-[1.4svh] text-mute">{role}</p>
                       <p className="text-mute">{stack.join(", ")}</p>
                       <p className="mt-2 font-semibold">
-                        <Link href={`/work/${slug}`} className="inline-block py-2 underline decoration-2 underline-offset-4 hover:text-accent">Lihat ceritanya →</Link>
+                        <Link href={`/work/${slug}`} className="inline-block py-2 underline decoration-2 underline-offset-4 hover:text-accent">Read the story →</Link>
                       </p>
                     </div>
                     <Shots name={name} slug={slug} images={portrait ? images : images.slice(0, 1)} />
@@ -77,7 +77,7 @@ export default function Projects({ work }: { work: Work[] }) {
 function Shots({ name, slug, images }: { name: string; slug: string; images: string[] }) {
   const phone = images.length > 1;
   return (
-    <Link href={`/work/${slug}`} data-label="Lihat" tabIndex={-1} aria-label={`Lihat cerita ${name}`} className="flex gap-3 md:gap-5 lg:h-full min-h-0">
+    <Link href={`/work/${slug}`} data-label="View" tabIndex={-1} aria-label={`Read the story of ${name}`} className="flex gap-3 md:gap-5 lg:h-full min-h-0">
       {images.map((src) => (
         <span key={src} className={`relative block overflow-hidden lg:h-full ${phone ? "aspect-[430/932] max-lg:w-1/3" : "aspect-[2/1] max-lg:w-full"}`}>
           <Image

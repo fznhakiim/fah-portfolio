@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 const title = "Fauzan Hakiim, software engineer";
 const description =
-  "Portfolio Fauzan Ashril Hakiim. Web, desain mobile, dan AI.";
+  "The portfolio of Fauzan Ashril Hakiim. Web, mobile design, and AI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={archivo.variable}>
+    <html lang="en" className={archivo.variable}>
       <body className="font-sans bg-bg text-fg antialiased">
         <Stage />
         {children}

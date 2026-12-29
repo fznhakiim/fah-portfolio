@@ -7,7 +7,7 @@ import { work } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Proyek web, sistem, dan AI yang dikerjakan Fauzan Hakiim.",
+  description: "Web, system, and AI projects by Fauzan Hakiim.",
   alternates: { canonical: "/work" },
 };
 
@@ -20,7 +20,7 @@ export default function WorkPage() {
       </div>
       <Gallery work={work} />
       <section data-reveal="view" className={`py-24 md:py-36 ${gutter}`}>
-        <h2 className="font-display text-[clamp(2.38rem,5.44vw,5.78rem)] leading-none"><Rise>Yang biasa saya pakai</Rise></h2>
+        <h2 className="font-display text-[clamp(2.38rem,5.44vw,5.78rem)] leading-none"><Rise>What I work with</Rise></h2>
         <div className="mt-10 md:mt-14"><TechWall /></div>
       </section>
     </Shell>

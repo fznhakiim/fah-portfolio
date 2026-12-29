@@ -195,7 +195,7 @@ export default function Stage() {
     };
     const label = () => {
       const open = menu.hasAttribute("data-open");
-      const text = place === "head" ? "Home" : place === "foot" ? "Ke atas" : open ? "Tutup" : "Menu";
+      const text = place === "head" ? "Home" : place === "foot" ? "Back to top" : open ? "Close" : "Menu";
       if (tip.textContent !== text) tip.textContent = text;
       logo.dataset.place = place;
     };
@@ -488,9 +488,9 @@ export default function Stage() {
         <canvas ref={canvasRef} className="pointer-events-none fixed left-0 top-0 z-[60] size-[300px] opacity-0 will-change-transform" />
         <div ref={dotRef} className="dot pointer-events-none fixed left-0 top-0 z-[70] will-change-transform"><span /></div>
       </div>
-      <button ref={logoRef} type="button" aria-controls="menu-cepat" className="logo fixed left-0 top-0 z-[55] size-16 touch-pan-y"><span>Home</span></button>
-      <nav ref={menuRef} id="menu-cepat" aria-label="Menu cepat" className="quick">
-        {[...pages, { name: "Contact", href: "#kontak" }].map(({ name, href }) => (
+      <button ref={logoRef} type="button" aria-controls="quick-menu" className="logo fixed left-0 top-0 z-[55] size-16 touch-pan-y"><span>Home</span></button>
+      <nav ref={menuRef} id="quick-menu" aria-label="Quick menu" className="quick">
+        {[...pages, { name: "Contact", href: "#contact" }].map(({ name, href }) => (
           <Link key={name} href={href} aria-current={href === pathname ? "page" : undefined}>{name}</Link>
         ))}
       </nav>

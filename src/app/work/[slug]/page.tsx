@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   const [cover, ...rest] = images;
 
   return (
-    <Shell next={{ label: "Proyek berikutnya", name: next.name, href: `/work/${next.slug}` }}>
+    <Shell next={{ label: "Next project", name: next.name, href: `/work/${next.slug}` }}>
       <Header />
       <section data-reveal="view" className={`pt-32 md:pt-48 ${gutter}`}>
         <p className="fade text-lg md:text-xl font-semibold text-accent">{role}</p>
@@ -45,13 +45,13 @@ export default async function ProjectPage({ params }: Props) {
             <div className="grid grid-cols-3 gap-3 md:gap-8 bg-glow p-4 md:p-14">
               {images.map((src) => (
                 <div key={src} className="relative aspect-[430/932] overflow-hidden">
-                  <Image src={`/images/projects/${src}`} alt={`Tampilan ${name}`} fill preload sizes="30vw" className="object-cover object-top" />
+                  <Image src={`/images/projects/${src}`} alt={`${name}, app screen`} fill preload sizes="30vw" className="object-cover object-top" />
                 </div>
               ))}
             </div>
           ) : (
             <div className="relative aspect-[1919/900] overflow-hidden bg-line">
-              <Image src={`/images/projects/${cover}`} alt={`Tampilan utama ${name}`} fill preload sizes="100vw" className="object-cover object-top" />
+              <Image src={`/images/projects/${cover}`} alt={`${name}, main screen`} fill preload sizes="100vw" className="object-cover object-top" />
             </div>
           )}
         </div>
@@ -59,24 +59,24 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className={`grid gap-x-20 gap-y-16 py-24 md:py-40 lg:grid-cols-[1.7fr_1fr] ${gutter}`}>
         <div>
-          <h2 className={`${heading} text-accent`}>Masalahnya</h2>
+          <h2 className={`${heading} text-accent`}>The problem</h2>
           <Light className="mt-5 text-[clamp(1.5rem,2.6vw,2.6rem)] font-medium leading-[1.25] tracking-[-0.015em]">{problem}</Light>
-          <h2 className={`${heading} mt-16 md:mt-24 text-accent`}>Cara bikinnya</h2>
+          <h2 className={`${heading} mt-16 md:mt-24 text-accent`}>How it was built</h2>
           <Light className="mt-5 text-[clamp(1.5rem,2.6vw,2.6rem)] font-medium leading-[1.25] tracking-[-0.015em]">{solution}</Light>
         </div>
         <div data-reveal="view">
-          <h2 className={heading}>Yang saya kerjakan</h2>
+          <h2 className={heading}>What I did</h2>
           <ul className="mt-5 border-b border-line text-lg leading-relaxed">
             {did.map((item, i) => <li key={item} className="fade border-t border-line py-4" style={order(i)}>{item}</li>)}
           </ul>
-          <p className="mt-8 text-mute">Dibuat dengan</p>
+          <p className="mt-8 text-mute">Built with</p>
           <p className="mt-1 text-lg font-semibold">{stack.join(", ")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {links.map(([label, url], i) => (
               <a key={url} href={url} {...external} className={`rounded-full border px-7 py-3.5 font-display text-lg leading-none transition-colors ${i ? "border-line hover:border-glow" : "border-glow bg-glow text-paper hover:bg-transparent hover:text-fg"}`}><Roll>{`${label} ↗`}</Roll></a>
             ))}
           </div>
-          {links.length === 0 && <p className="text-mute">Kode dan aplikasinya tidak dibuka untuk umum.</p>}
+          {links.length === 0 && <p className="text-mute">The code and the app are not open to the public.</p>}
         </div>
       </section>
 
@@ -84,7 +84,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className={`grid gap-5 md:gap-8 pb-28 md:pb-44 md:grid-cols-2 ${gutter}`}>
           {rest.map((src) => (
             <div key={src} className={`relative aspect-[16/9] overflow-hidden bg-line ${rest.length === 1 ? "md:col-span-2" : ""}`}>
-              <Image src={`/images/projects/${src}`} alt={`Tampilan lain ${name}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
+              <Image src={`/images/projects/${src}`} alt={`${name}, another screen`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" />
             </div>
           ))}
         </div>
