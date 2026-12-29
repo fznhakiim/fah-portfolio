@@ -1,61 +1,45 @@
-"use client";
-
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-
-import ProgressBar from "@/components/ProgressBar";
 import FloatingAssets from "@/components/FloatingAssets";
 import { socials } from "@/data/portfolio";
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa6";
+import type { IconType } from "react-icons";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { scrollTo, scrollToId } from "@/utils/scroll";
 
-const iconMap: any = {
+// Rebuilt daily at most, which keeps the footer year current.
+export const revalidate = 86400;
+
+const iconMap: Record<string, IconType> = {
   github: FaGithub,
   linkedin: FaLinkedin,
   mail: FaEnvelope,
   instagram: FaInstagram,
 };
 
+const navItems = ["Work", "Skills", "Contact"];
+const email = "fauzan.ashril.hakiim.tik23@stu.pnj.ac.id";
+
 export default function Home() {
-  const email = "fauzan.ashril.hakiim.tik23@stu.pnj.ac.id";
-  const [year, setYear] = useState<number | string>("");
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
-  const scrollToTop = (e: React.MouseEvent) => {
-    e.preventDefault();
-    scrollTo(0);
-  };
-
   return (
-    <main className="relative bg-white selection:bg-sky-100 selection:text-sky-900 overflow-x-hidden grid-pattern">
-      <ProgressBar />
+    <main id="top" className="relative bg-white selection:bg-sky-100 selection:text-sky-900 overflow-x-clip grid-pattern">
+      <div aria-hidden="true" className="scroll-progress fixed top-0 inset-x-0 h-1 bg-sky-500 z-[1000]" />
       <FloatingAssets />
-
-      <div className="noise" />
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 w-full z-[100] px-6 py-6 md:px-8 md:py-8 flex justify-between items-center bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <button
-          onClick={scrollToTop}
-          className="text-lg font-black tracking-widest text-slate-900 uppercase cursor-pointer outline-none hover:text-sky-500 transition-colors"
-        >
+        <a href="#top" aria-label="FAH, back to top" className="text-lg font-black tracking-widest text-slate-900 uppercase hover:text-sky-500 transition-colors">
           F<span className="text-sky-500">A</span>H<span className="text-slate-300">.</span>
-        </button>
-        <div className="flex gap-8 items-center">
-          {["Work", "Skills", "Contact"].map((item) => (
-            <button
+        </a>
+        <div className="flex gap-4 sm:gap-8 items-center">
+          {navItems.map((item) => (
+            <a
               key={item}
-              onClick={() => scrollToId(item.toLowerCase() === 'work' ? 'work' : item.toLowerCase())}
-              className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400 hover:text-sky-500 transition-colors cursor-pointer outline-none"
+              href={`#${item.toLowerCase()}`}
+              className="text-[10px] font-black uppercase tracking-[0.2em] sm:tracking-[0.4em] text-slate-500 hover:text-sky-600 transition-colors"
             >
               {item}
-            </button>
+            </a>
           ))}
         </div>
       </nav>
@@ -69,8 +53,8 @@ export default function Home() {
         <div className="container max-w-7xl mx-auto flex flex-col gap-24">
           <div className="space-y-6 text-center">
             <span className="text-sky-500 font-bold text-xs uppercase tracking-[0.6em]">Collaboration</span>
-            <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-none text-slate-900 uppercase">
-              Let's craft <br /> <span className="text-slate-400 opacity-80">Legendary.</span>
+            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-slate-900 uppercase">
+              Let&apos;s craft <br /> <span className="text-slate-400 opacity-80">Legendary.</span>
             </h2>
           </div>
 
@@ -87,7 +71,8 @@ export default function Home() {
                     <a
                       key={social.name}
                       href={social.url}
-                      target="_blank"
+                      target={social.url.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
                       data-cursor-text={social.name}
                       className="flex items-center gap-4 px-8 py-4 rounded-full bg-white border border-slate-200 hover:border-sky-500 hover:text-sky-600 text-slate-600 font-black text-[10px] uppercase tracking-widest transition-all duration-300 shadow-sm"
                     >
@@ -119,7 +104,7 @@ export default function Home() {
       </section>
 
       <footer className="py-20 text-center bg-slate-50 border-t border-slate-100">
-        <p className="text-[12px] font-black uppercase tracking-[0.8em] text-slate-500 opacity-80">&copy; {year} Fauzan Ashril Hakiim</p>
+        <p className="text-[12px] font-black uppercase tracking-[0.8em] text-slate-500 opacity-80">&copy; {new Date().getFullYear()} Fauzan Ashril Hakiim</p>
       </footer>
     </main>
   );

@@ -1,11 +1,9 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { IconType } from "react-icons";
 import { skillCategories } from "@/data/portfolio";
 import { FaReact, FaJs, FaVuejs, FaHtml5, FaPython, FaLaravel } from "react-icons/fa6";
 import { SiNextdotjs, SiTailwindcss, SiFastapi, SiFirebase, SiPostman, SiMysql } from "react-icons/si";
 
-const skillIconMap: Record<string, React.ComponentType<any>> = {
+const skillIconMap: Record<string, IconType> = {
   react: FaReact,
   nextjs: SiNextdotjs,
   javascript: FaJs,
@@ -27,7 +25,7 @@ export default function Skills() {
         <div className="flex flex-col gap-24">
           <div className="space-y-6 text-center max-w-3xl mx-auto">
             <span className="text-sky-500 font-bold text-xs uppercase tracking-[0.5em]">Technical Arsenal</span>
-            <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-none text-slate-900 uppercase">
+            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-none text-slate-900 uppercase">
               Tools & <br /> <span className="text-slate-300 opacity-60">Systems.</span>
             </h2>
             <p className="text-slate-500 text-lg md:text-xl leading-relaxed">
@@ -45,13 +43,9 @@ export default function Skills() {
                 const IconComponent = skillIconMap[skill.icon];
 
                 return (
-                  <motion.div
+                  <div
                     key={`${catIdx}-${i}`}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.05 }}
-                    className={`group relative p-8 rounded-[2.5rem] bg-slate-50 border-2 border-slate-100/80 hover:border-sky-500/50 hover:shadow-2xl hover:shadow-sky-500/10 transition-all duration-500 overflow-hidden ${
+                    className={`reveal group relative p-8 rounded-[2.5rem] bg-slate-50 border-2 border-slate-100/80 hover:border-sky-500/50 hover:shadow-2xl hover:shadow-sky-500/10 transition-all duration-500 overflow-hidden ${
                       isLarge ? "md:row-span-2 md:col-span-2" : isWide ? "md:col-span-2" : ""
                     }`}
                   >
@@ -69,16 +63,13 @@ export default function Skills() {
                       )}
                       
                       <div>
-                        <h4 className="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tighter">
+                        <h3 className="text-xl md:text-2xl font-black text-slate-900 uppercase tracking-tighter">
                           {skill.name}
-                        </h4>
+                        </h3>
                         <div className="h-1 w-0 group-hover:w-full bg-sky-500 transition-all duration-500 mt-2" />
                       </div>
                     </div>
-
-                    {/* Background Glow */}
-                    <div className="absolute -bottom-20 -right-20 w-40 h-40 bg-sky-100/50 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </motion.div>
+                  </div>
                 );
               })
             )}

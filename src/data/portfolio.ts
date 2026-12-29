@@ -8,6 +8,8 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   isPrivate?: boolean;
+  /** Shape of the screenshots; defaults to landscape. */
+  orientation?: 'landscape' | 'portrait';
   category: 'frontend' | 'fullstack' | 'backend-systems' | 'uiux-mobile' | 'ai-data';
   projectType: 'Solo Project' | 'Team Project';
   myRole: string;
@@ -42,7 +44,7 @@ export const projects: Project[] = [
     title: 'SPK Pemilihan Makanan Sehat',
     description: 'Advanced Decision Support System for optimal nutrition tracking. Utilizes complex algorithms to provide personalized health insights.',
     coverImage: '/images/projects/spk-gym-1.jpg',
-    images: ['/images/projects/spk-gym-1.jpg', '/images/projects/spk-gym-2.jpg', '/images/projects/spk-gym-3.jpg'],
+    images: ['/images/projects/spk-gym-1.jpg', '/images/projects/spk-gym-2.jpg'],
     tags: ['Python', 'FastAPI', 'Vue.js', 'MySQL'],
     githubUrl: 'https://github.com/gojo1180/SPK_Projeck.git',
     category: 'fullstack',
@@ -103,6 +105,7 @@ export const projects: Project[] = [
     images: ['/images/projects/sportmobile-1.jpg', '/images/projects/sportmobile-2.jpg', '/images/projects/sportmobile-3.jpg'],
     tags: ['Figma', 'UI/UX', 'Mobile Design'],
     githubUrl: 'https://www.figma.com/proto/6oXStVYNKvCpTf4K9phnPo/PROJECT-1-HCI?node-id=150-666&p=f&t=hQQS3jNeTnPRHgRA-1&scaling=scale-down&content-scaling=fixed&page-id=150%3A357&starting-point-node-id=302%3A1016',
+    orientation: 'portrait',
     category: 'uiux-mobile',
     projectType: 'Team Project',
     myRole: 'UI/UX Designer',

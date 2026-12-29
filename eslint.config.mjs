@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local, untracked Astro backups:
+    "astro_backup/**",
+    "src/*_backup/**",
   ]),
 ]);
 

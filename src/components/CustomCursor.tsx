@@ -1,84 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useSpring, AnimatePresence } from "framer-motion";
+import { useEffect, useRef } from "react";
 
+/** Mouse-only cursor. Writes to the DOM directly, so moving the mouse never re-renders React. */
 export default function CustomCursor() {
-  const [isHovering, setIsHovering] = useState(false);
-  const [cursorText, setCursorText] = useState("");
-  const mouseX = useSpring(0, { stiffness: 400, damping: 30 });
-  const mouseY = useSpring(0, { stiffness: 400, damping: 30 });
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const moveMouse = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+    const cursor = cursorRef.current;
+    const ring = ringRef.current;
+    const text = textRef.current;
+    if (!cursor || !ring || !text) return;
+    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+
+    const root = document.documentElement;
+    let targetX = 0, targetY = 0, x = 0, y = 0, frame = 0;
+
+    // The loop stops once the cursor has caught up, so an idle page does no work.
+    const tick = () => {
+      x += (targetX - x) * 0.35;
+      y += (targetY - y) * 0.35;
+      const settled = Math.abs(targetX - x) + Math.abs(targetY - y) < 0.1;
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      frame = settled ? 0 : requestAnimationFrame(tick);
     };
 
-    const handleHover = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const interactable = target.closest("a, button, .interactable") as HTMLElement;
-      
-      if (interactable) {
-        setIsHovering(true);
-        const text = interactable.getAttribute("data-cursor-text");
-        setCursorText(text || "");
-      } else {
-        setIsHovering(false);
-        setCursorText("");
+    const handleMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!root.classList.contains("custom-cursor")) {
+        x = targetX;
+        y = targetY;
+        root.classList.add("custom-cursor");
+        cursor.style.opacity = "1";
       }
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("mousemove", moveMouse);
-    window.addEventListener("mouseover", handleHover);
-    
-    return () => {
-      window.removeEventListener("mousemove", moveMouse);
-      window.removeEventListener("mouseover", handleHover);
+    const handleOver = (e: PointerEvent) => {
+      const target = e.target instanceof Element ? e.target.closest("a, button") : null;
+      ring.toggleAttribute("data-hover", !!target);
+      text.textContent = target?.getAttribute("data-cursor-text") ?? "";
     };
-  }, [mouseX, mouseY]);
+
+    const handleLeave = () => {
+      root.classList.remove("custom-cursor");
+      cursor.style.opacity = "0";
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: true });
+    window.addEventListener("pointerover", handleOver, { passive: true });
+    root.addEventListener("pointerleave", handleLeave);
+
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("pointerover", handleOver);
+      root.removeEventListener("pointerleave", handleLeave);
+      cancelAnimationFrame(frame);
+      handleLeave();
+    };
+  }, []);
 
   return (
-    <>
-      <motion.div
-        className="fixed top-0 left-0 w-10 h-10 rounded-full border-2 border-sky-500 pointer-events-none z-[10000] hidden md:flex items-center justify-center overflow-hidden"
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: isHovering ? 2.5 : 1,
-          backgroundColor: isHovering ? "rgba(14, 165, 233, 0.2)" : "rgba(14, 165, 233, 0)",
-          borderColor: cursorText ? "rgba(14, 165, 233, 0.8)" : "rgba(14, 165, 233, 1)",
-        }}
-        transition={{ scale: { duration: 0.2 } }}
+    <div ref={cursorRef} aria-hidden="true" className="fixed top-0 left-0 z-[10000] pointer-events-none opacity-0">
+      <div
+        ref={ringRef}
+        className="absolute -translate-x-1/2 -translate-y-1/2 size-10 data-hover:size-24 rounded-full border-2 border-sky-500 data-hover:bg-sky-500/20 flex items-center justify-center transition-all duration-200"
       >
-        <AnimatePresence>
-          {cursorText && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5 }}
-              className="text-[4px] font-black uppercase text-sky-600 tracking-tighter text-center px-1"
-            >
-              {cursorText}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.div>
-      
-      {/* Follower Dot */}
-      <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-sky-500 rounded-full pointer-events-none z-[10001] hidden md:block"
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-      />
-    </>
+        <span ref={textRef} className="text-[10px] font-black uppercase text-sky-700" />
+      </div>
+      <div className="absolute -translate-x-1/2 -translate-y-1/2 size-1.5 bg-sky-500 rounded-full" />
+    </div>
   );
 }
