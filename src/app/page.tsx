@@ -20,8 +20,8 @@ const stats = [
 
 // Two rows of screenshots that drift in opposite directions.
 const rows = [
-  ["sport-3.png", "signbuddy-2.jpeg", "tereliye-3.png", "signbuddy-1.jpeg"],
-  ["spk-gym-1.jpg", "sport-2.png", "signbuddy-3.jpeg", "tereliye-2.png"],
+  ["sport-3.png", "delisa-1.png", "tereliye-3.png", "signbuddy-1.jpeg"],
+  ["spk-gym-1.jpg", "sport-2.png", "signbuddy-3.jpeg", "delisa-2.png"],
 ];
 
 const cta = "inline-block font-display text-lg md:text-[1.36rem] leading-none text-accent";

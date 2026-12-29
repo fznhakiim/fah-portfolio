@@ -12,7 +12,7 @@ export interface Work {
   did: string[];
   role: string;
   stack: string[];
-  /** Files in public/images/projects; the first is the cover. Empty when it may not be shown. */
+  /** Files in public/images/projects; the first is the cover. */
   images: string[];
   portrait?: boolean;
   links: [label: string, url: string][];
@@ -52,7 +52,7 @@ export const work: Work[] = [
     ],
     role: "Manajer proyek dan penulis dokumentasi teknis",
     stack: ["Laravel", "REST API"],
-    images: [],
+    images: ["delisa-1.png", "delisa-2.png", "delisa-3.png"],
     links: [],
   },
   {

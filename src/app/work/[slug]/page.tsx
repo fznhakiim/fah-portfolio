@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Light, Rise, Roll } from "@/components/Letters";
-import PrivateCover from "@/components/PrivateCover";
 import Shell, { Header, external, gutter, order } from "@/components/Shell";
 import { work } from "@/data/portfolio";
 
@@ -52,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           ) : (
             <div className="relative aspect-[1919/900] overflow-hidden bg-line">
-              {cover ? <Image src={`/images/projects/${cover}`} alt={`Tampilan utama ${name}`} fill preload sizes="100vw" className="object-cover object-top" /> : <PrivateCover name={name} />}
+              <Image src={`/images/projects/${cover}`} alt={`Tampilan utama ${name}`} fill preload sizes="100vw" className="object-cover object-top" />
             </div>
           )}
         </div>
@@ -81,7 +80,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      {!portrait && rest.length > 0 && (
+      {!portrait && (
         <div className={`grid gap-5 md:gap-8 pb-28 md:pb-44 md:grid-cols-2 ${gutter}`}>
           {rest.map((src) => (
             <div key={src} className={`relative aspect-[16/9] overflow-hidden bg-line ${rest.length === 1 ? "md:col-span-2" : ""}`}>

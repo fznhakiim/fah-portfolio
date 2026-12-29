@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/data/portfolio";
-import PrivateCover from "./PrivateCover";
 import { scrollToY } from "@/lib/scroll";
 
 /** The project list. Everything stays closed until the visitor picks one. */
@@ -79,7 +78,6 @@ function Shots({ name, slug, images }: { name: string; slug: string; images: str
   const phone = images.length > 1;
   return (
     <Link href={`/work/${slug}`} data-label="Lihat" tabIndex={-1} aria-label={`Lihat cerita ${name}`} className="flex gap-3 md:gap-5 lg:h-full min-h-0">
-      {images.length === 0 && <span className="relative block aspect-[2/1] max-lg:w-full lg:h-full"><PrivateCover name={name} /></span>}
       {images.map((src) => (
         <span key={src} className={`relative block overflow-hidden lg:h-full ${phone ? "aspect-[430/932] max-lg:w-1/3" : "aspect-[2/1] max-lg:w-full"}`}>
           <Image

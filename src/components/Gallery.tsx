@@ -5,12 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/data/portfolio";
 import { Rise } from "./Letters";
-import PrivateCover from "./PrivateCover";
 
 const link = "py-2 underline decoration-2 underline-offset-4 hover:text-accent";
 
-function Cover({ name, images, portrait, first, sizes }: { name: string; images: string[]; portrait?: boolean; first?: boolean; sizes: string }) {
-  if (!images.length) return <PrivateCover name={name} />;
+function Cover({ images, portrait, first, sizes }: { images: string[]; portrait?: boolean; first?: boolean; sizes: string }) {
   if (!portrait) return <Image src={`/images/projects/${images[0]}`} alt="" fill preload={first} sizes={sizes} className="object-cover object-left-top" />;
   return (
     <span className="absolute inset-0 flex justify-center gap-[4%] bg-glow pt-[6%]">
@@ -73,7 +71,7 @@ export default function Gallery({ work }: { work: Work[] }) {
               className="absolute left-[8%] right-[16%] top-1/2 aspect-[16/9.4] max-h-[62svh] overflow-hidden bg-line will-change-transform"
               style={{ opacity: i ? 0 : 1 }}
             >
-              <Cover name={name} images={images} portrait={portrait} first={i === 0} sizes="50vw" />
+              <Cover images={images} portrait={portrait} first={i === 0} sizes="50vw" />
             </Link>
           ))}
         </div>
@@ -84,7 +82,7 @@ export default function Gallery({ work }: { work: Work[] }) {
           <article key={slug} data-reveal="view">
             <Link href={`/work/${slug}`} className="block">
               <span className="relative block aspect-[16/10] overflow-hidden bg-line">
-                <Cover name={name} images={images} portrait={portrait} sizes="100vw" />
+                <Cover images={images} portrait={portrait} sizes="100vw" />
               </span>
               <h2 className="mt-5 font-display text-3xl md:text-5xl leading-none"><Rise>{name}</Rise></h2>
               <p className="mt-2 font-semibold text-accent">{role}</p>
